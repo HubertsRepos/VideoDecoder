@@ -15,8 +15,8 @@
 #include <QMediaPlayer>
 #include <QVideoWidget>
 #include <QUrl>
-#include <QtCore>
-#include <QtGui>
+//#include <QtCore>
+//#include <QtGui>
 #include <QMediaPlayer>
 int main(int argc, char *argv[])
 {

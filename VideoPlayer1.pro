@@ -22,3 +22,15 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+#ffmpeg
+# lokalizacja plików nagłówkowych
+INCLUDEPATH += $$PWD/ffmpeg/include
+DEPENDPATH += $$PWD/ffmpeg/include
+
+# biblioteki z folderu lib ffmpeg
+LIBS += -L$$PWD/ffmpeg/lib \
+        -lavcodec \
+        -lavformat \
+        -lavutil \
+        -lswscale \
+        -lswresample

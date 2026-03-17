@@ -1,6 +1,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
-
+//
+#include <QElapsedTimer>
+//
 #include <QMainWindow>
 #include <QApplication>
 #include <QLocale>
@@ -15,9 +17,23 @@
 #include <QMediaPlayer>
 #include <QVideoWidget>
 #include <QUrl>
-#include <QtCore>
-#include <QtGui>
+//#include <QtCore>
+//#include <QtGui>
 #include <QMediaPlayer>
+//nowe biblioteki
+#include <QTimer>
+#include <QDebug>
+#include <QFile>
+#include <QTextStream>
+#include <QCoreApplication>
+#include <QMap>
+
+extern "C" {
+#include <libavcodec/avcodec.h>
+#include <libavformat/avformat.h>
+#include <libswscale/swscale.h>
+#include <libavutil/imgutils.h>
+}
 
 
 
@@ -26,6 +42,8 @@ namespace Ui {
 class MainWindow;
 }
 QT_END_NAMESPACE
+
+
 
 class MainWindow : public QMainWindow
 {
@@ -36,6 +54,8 @@ public:
     ~MainWindow();
 
 private slots:
+
+    void updateFrame(); //funkcja wywoływana przez zegar
 
     void durationChanged(qint64 duration);
 
@@ -60,12 +80,31 @@ private slots:
 private:
     Ui::MainWindow *ui;
     QMediaPlayer *Player;
-    QVideoWidget *Video;
+    //QVideoWidget *Video;
     QAudioOutput *audioOutput;
     qint64 mDuration;
+
     bool IS_Pause = true;
     bool IS_Muted = true;
 
     void updateDuration(qint64 Duration);
+
+    //zmienne ffmpeg do inżynierki
+    AVFormatContext *pFormatCtx = nullptr;
+    AVCodecContext *pCodecCtx = nullptr;    // to jest dekoder
+    AVFrame *pFrame = nullptr;              // to jest surowa klatka (YUV)
+    AVFrame *pFrameRGB = nullptr;           // to jest klatka przekonwertowana (RGB)
+    struct SwsContext *sws_ctx = nullptr;   // to jest konwerter kolorów
+    int videoStreamIndex = -1;
+
+    QTimer *timer;
+    AVPacket *packet;
+
+    QLabel *imageLabel = nullptr;    // okienko do wyświetlenia 1 klatki
+
+    QFile *logFile = nullptr;
+
+    QMap<int64_t, int> packetSizes;//znacznik czasu do bitów
+
 };
 #endif // MAINWINDOW_H

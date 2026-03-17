@@ -1,0 +1,18 @@
+# --- Pliki generowane przez Qt/Kompilator ---
+build*/
+bin/
+release/
+debug/
+Makefile*
+*.o
+*.obj
+
+# --- Ustawienia użytkownika (nie wysyłaj ich!) ---
+*.pro.user
+
+# --- Duże pliki binarne i wideo ---
+*.avi
+*.mp4
+*.mkv
+*.dll
+*.exe

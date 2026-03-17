@@ -31,8 +31,21 @@ border:  1px solid black;
 </string>
     </property>
     <property name="title">
-     <string>GroupBox</string>
+     <string/>
     </property>
+    <widget class="QLabel" name="label_VideoScreen">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>5</y>
+       <width>790</width>
+       <height>450</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
    </widget>
    <widget class="QPushButton" name="pushButton_SeekBack">
     <property name="geometry">
